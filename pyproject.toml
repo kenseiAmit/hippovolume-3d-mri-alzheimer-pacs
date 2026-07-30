@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hippovolume"
+version = "1.0.0"
+description = "3D Brain MRI Hippocampal Volumetry (RecursiveUNet) & Orthanc PACS/OHIF Secondary Capture Pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Amit Kumar", email = "kenseiamit@gmail.com"}]
+dependencies = [
+  "numpy>=1.24.0",
+  "torch>=2.1.0,<2.16.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
