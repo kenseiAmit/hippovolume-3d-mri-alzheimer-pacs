@@ -60,3 +60,54 @@ class UnetSkipConnectionBlock(nn.Module):
         conv3 = self.expand(in_channels=out_channels*2, out_channels=out_channels, kernel_size=kernel_size)
         conv4 = self.expand(in_channels=out_channels, out_channels=out_channels, kernel_size=kernel_size)
 
+        if outermost:
+            final = nn.Conv2d(out_channels, num_classes, kernel_size=1)
+            down = [conv1, conv2]
+            up = [conv3, conv4, final]
+            model = down + [submodule] + up
+        elif innermost:
+            upconv = nn.ConvTranspose2d(in_channels*2, in_channels,
+                                        kernel_size=2, stride=2)
+            model = [pool, conv1, conv2, upconv]
+        else:
+            upconv = nn.ConvTranspose2d(in_channels*2, in_channels, kernel_size=2, stride=2)
+
+            down = [pool, conv1, conv2]
+            up = [conv3, conv4, upconv]
+
+            if use_dropout:
+                model = down + [submodule] + up + [nn.Dropout(0.5)]
+            else:
+                model = down + [submodule] + up
+
+        self.model = nn.Sequential(*model)
+
+    @staticmethod
+    def contract(in_channels, out_channels, kernel_size=3, norm_layer=nn.InstanceNorm2d):
+        layer = nn.Sequential(
+            nn.Conv2d(in_channels, out_channels, kernel_size, padding=1),
+            norm_layer(out_channels),
+            nn.LeakyReLU(inplace=True))
+        return layer
+
+    @staticmethod
+    def expand(in_channels, out_channels, kernel_size=3):
+        layer = nn.Sequential(
+            nn.Conv2d(in_channels, out_channels, kernel_size, padding=1),
+            nn.LeakyReLU(inplace=True),
+        )
+        return layer
+
+    @staticmethod
+    def center_crop(layer, target_width, target_height):
+        batch_size, n_channels, layer_width, layer_height = layer.size()
+        xy1 = (layer_width - target_width) // 2
+        xy2 = (layer_height - target_height) // 2
+        return layer[:, :, xy1:(xy1 + target_width), xy2:(xy2 + target_height)]
+
+    def forward(self, x):
+        if self.outermost:
+            return self.model(x)
+        else:
+            crop = self.center_crop(self.model(x), x.size()[2], x.size()[3])
+            return torch.cat([x, crop], 1)
