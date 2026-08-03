@@ -18,3 +18,20 @@ def test_recursive_unet_forward_shape():
 
 def test_volumetric_3d_metrics():
     gt = np.zeros((16, 16, 16), dtype=np.uint8)
+    gt[4:12, 4:12, 4:12] = 1
+    gt[8:12, 4:12, 4:12] = 2
+    pred = gt.copy()
+    assert Dice3d(pred, gt) == 1.0
+    assert Jaccard3d(pred, gt) == 1.0
+    assert Sensitivity3d(pred, gt) == 1.0
+    assert Specificity3d(pred, gt) == 1.0
+    assert DiceClass3d(pred, gt, 1) == 1.0
+    assert DiceClass3d(pred, gt, 2) == 1.0
+
+
+def test_benchmark_results_json_26_volumes():
+    res = json.loads((ROOT / "benchmarks/results.json").read_text(encoding="utf-8"))
+    vs = res["volume_stats"]
+    assert len(vs) == 26
+    mean_dice = sum(x["dice"] for x in vs) / len(vs)
+    assert mean_dice > 0.90
