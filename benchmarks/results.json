@@ -1,0 +1,255 @@
+{
+  "volume_stats": [
+    {
+      "filename": "hippocampus_203.nii.gz",
+      "dice": 0.9259652851576338,
+      "jaccard": 0.8621372031662269,
+      "sensitivity": 0.9246551114255395,
+      "specificity": 0.9984974750251031,
+      "dice_anterior": 0.9276121847363249,
+      "dice_posterior": 0.9047435403008098
+    },
+    {
+      "filename": "hippocampus_287.nii.gz",
+      "dice": 0.9270641552188076,
+      "jaccard": 0.8640443505807814,
+      "sensitivity": 0.8845945945945946,
+      "specificity": 0.999404810215621,
+      "dice_anterior": 0.9232954545454546,
+      "dice_posterior": 0.8799774075120023
+    },
+    {
+      "filename": "hippocampus_261.nii.gz",
+      "dice": 0.8817126269956459,
+      "jaccard": 0.7884490590525632,
+      "sensitivity": 0.8953574060427414,
+      "specificity": 0.9961502249189246,
+      "dice_anterior": 0.8609299389859036,
+      "dice_posterior": 0.8261735419630156
+    },
+    {
+      "filename": "hippocampus_077.nii.gz",
+      "dice": 0.9076748796374965,
+      "jaccard": 0.8309567021000778,
+      "sensitivity": 0.8620225927918236,
+      "specificity": 0.999004597470675,
+      "dice_anterior": 0.8745208280092001,
+      "dice_posterior": 0.8529691965703398
+    },
+    {
+      "filename": "hippocampus_068.nii.gz",
+      "dice": 0.9304514554645285,
+      "jaccard": 0.8699478487614081,
+      "sensitivity": 0.8896666666666667,
+      "specificity": 0.9995292684277566,
+      "dice_anterior": 0.9355509355509356,
+      "dice_posterior": 0.8953586497890296
+    },
+    {
+      "filename": "hippocampus_050.nii.gz",
+      "dice": 0.9203208556149732,
+      "jaccard": 0.8524021792966815,
+      "sensitivity": 0.8984599321326024,
+      "specificity": 0.9986365163321631,
+      "dice_anterior": 0.9139272271016311,
+      "dice_posterior": 0.9092989985693848
+    },
+    {
+      "filename": "hippocampus_041.nii.gz",
+      "dice": 0.8293413173652695,
+      "jaccard": 0.7084398976982097,
+      "sensitivity": 0.8097262822216317,
+      "specificity": 0.9962559066899571,
+      "dice_anterior": 0.8064238600516203,
+      "dice_posterior": 0.8194768194768195
+    },
+    {
+      "filename": "hippocampus_231.nii.gz",
+      "dice": 0.8869499241274659,
+      "jaccard": 0.7968643490115883,
+      "sensitivity": 0.8832640725349452,
+      "specificity": 0.9978343055062971,
+      "dice_anterior": 0.8574918566775245,
+      "dice_posterior": 0.8522727272727273
+    },
+    {
+      "filename": "hippocampus_223.nii.gz",
+      "dice": 0.908215297450425,
+      "jaccard": 0.8318629994810587,
+      "sensitivity": 0.9154768703597944,
+      "specificity": 0.9974831614923708,
+      "dice_anterior": 0.8548246884960881,
+      "dice_posterior": 0.8467719589914103
+    },
+    {
+      "filename": "hippocampus_156.nii.gz",
+      "dice": 0.9075208913649025,
+      "jaccard": 0.8306986231514534,
+      "sensitivity": 0.905,
+      "specificity": 0.9977616505394283,
+      "dice_anterior": 0.8888888888888888,
+      "dice_posterior": 0.8629605688429218
+    },
+    {
+      "filename": "hippocampus_242.nii.gz",
+      "dice": 0.9409038238702202,
+      "jaccard": 0.888402625820569,
+      "sensitivity": 0.9263061829796942,
+      "specificity": 0.998763758966053,
+      "dice_anterior": 0.9237182159233014,
+      "dice_posterior": 0.8966597077244259
+    },
+    {
+      "filename": "hippocampus_352.nii.gz",
+      "dice": 0.9265008929798049,
+      "jaccard": 0.8630662912720758,
+      "sensitivity": 0.9165534112530579,
+      "specificity": 0.9984996940165428,
+      "dice_anterior": 0.9210593983029056,
+      "dice_posterior": 0.9156342182890855
+    },
+    {
+      "filename": "hippocampus_045.nii.gz",
+      "dice": 0.891082251082251,
+      "jaccard": 0.8035602748282323,
+      "sensitivity": 0.8971408647140865,
+      "specificity": 0.9976899881041303,
+      "dice_anterior": 0.8665158371040724,
+      "dice_posterior": 0.8555875760486712
+    },
+    {
+      "filename": "hippocampus_207.nii.gz",
+      "dice": 0.9388009472765798,
+      "jaccard": 0.8846605590791637,
+      "sensitivity": 0.9243986254295533,
+      "specificity": 0.9986861565412174,
+      "dice_anterior": 0.9265175718849841,
+      "dice_posterior": 0.8877086494688923
+    },
+    {
+      "filename": "hippocampus_083.nii.gz",
+      "dice": 0.9138576779026217,
+      "jaccard": 0.8413793103448276,
+      "sensitivity": 0.8685849896173242,
+      "specificity": 0.9991729705531992,
+      "dice_anterior": 0.9137660708686108,
+      "dice_posterior": 0.8922025473749612
+    },
+    {
+      "filename": "hippocampus_034.nii.gz",
+      "dice": 0.9308615711897887,
+      "jaccard": 0.8706651506537806,
+      "sensitivity": 0.9075555555555556,
+      "specificity": 0.999007502724162,
+      "dice_anterior": 0.9291863371285753,
+      "dice_posterior": 0.8879194630872483
+    },
+    {
+      "filename": "hippocampus_142.nii.gz",
+      "dice": 0.9373034954688367,
+      "jaccard": 0.8820048729550992,
+      "sensitivity": 0.939562476826103,
+      "specificity": 0.9988493046792764,
+      "dice_anterior": 0.9155794320798158,
+      "dice_posterior": 0.9139593002499108
+    },
+    {
+      "filename": "hippocampus_368.nii.gz",
+      "dice": 0.8850223371737597,
+      "jaccard": 0.7937579080556727,
+      "sensitivity": 0.8552601681436037,
+      "specificity": 0.9977454098263107,
+      "dice_anterior": 0.8778703515545621,
+      "dice_posterior": 0.801673640167364
+    },
+    {
+      "filename": "hippocampus_302.nii.gz",
+      "dice": 0.9133534411845352,
+      "jaccard": 0.8405248549078981,
+      "sensitivity": 0.8638485477178424,
+      "specificity": 0.9992329969033146,
+      "dice_anterior": 0.894494300266796,
+      "dice_posterior": 0.8722800378429517
+    },
+    {
+      "filename": "hippocampus_138.nii.gz",
+      "dice": 0.9231377198182178,
+      "jaccard": 0.8572477064220183,
+      "sensitivity": 0.9218626677190213,
+      "specificity": 0.9985140580995503,
+      "dice_anterior": 0.9093838099073701,
+      "dice_posterior": 0.8921644685802949
+    },
+    {
+      "filename": "hippocampus_176.nii.gz",
+      "dice": 0.9138222372423116,
+      "jaccard": 0.8413192283758556,
+      "sensitivity": 0.9260273972602739,
+      "specificity": 0.9979065793221304,
+      "dice_anterior": 0.9120135363790186,
+      "dice_posterior": 0.8617200674536256
+    },
+    {
+      "filename": "hippocampus_162.nii.gz",
+      "dice": 0.944604731679169,
+      "jaccard": 0.8950246036085292,
+      "sensitivity": 0.9573099415204679,
+      "specificity": 0.9984365556927767,
+      "dice_anterior": 0.9160045402951191,
+      "dice_posterior": 0.9066901408450704
+    },
+    {
+      "filename": "hippocampus_372.nii.gz",
+      "dice": 0.9215770609318996,
+      "jaccard": 0.8545599574581229,
+      "sensitivity": 0.9227677289692794,
+      "specificity": 0.998069082397394,
+      "dice_anterior": 0.9098451327433629,
+      "dice_posterior": 0.8788329860077404
+    },
+    {
+      "filename": "hippocampus_199.nii.gz",
+      "dice": 0.8622828784119106,
+      "jaccard": 0.7579062159214831,
+      "sensitivity": 0.811284046692607,
+      "specificity": 0.9987850881314522,
+      "dice_anterior": 0.819672131147541,
+      "dice_posterior": 0.781698332687088
+    },
+    {
+      "filename": "hippocampus_023.nii.gz",
+      "dice": 0.8847913489532788,
+      "jaccard": 0.7933863749378419,
+      "sensitivity": 0.8943385650224215,
+      "specificity": 0.9967523177291977,
+      "dice_anterior": 0.8852549889135255,
+      "dice_posterior": 0.8538141470180305
+    },
+    {
+      "filename": "hippocampus_305.nii.gz",
+      "dice": 0.820160750167448,
+      "jaccard": 0.6951461822310531,
+      "sensitivity": 0.8085176625949159,
+      "specificity": 0.9963739127243366,
+      "dice_anterior": 0.8097591105620754,
+      "dice_posterior": 0.7849305047549379
+    }
+  ],
+  "overall": {
+    "mean_dice": 0.9066646097588378,
+    "mean_jaccard": 0.8307082818912412,
+    "mean_sensitivity": 0.8926747061840826,
+    "mean_specificity": 0.9981939728088207,
+    "mean_dice_anterior": 0.891311793388662,
+    "mean_dice_posterior": 0.8666722768034139
+  },
+  "config": {
+    "name": "Basic_unet",
+    "root_dir": "../../section1/out",
+    "n_epochs": 10,
+    "learning_rate": 0.0002,
+    "batch_size": 8,
+    "patch_size": 64,
+    "test_results_dir": "../out"
+  }
+}
