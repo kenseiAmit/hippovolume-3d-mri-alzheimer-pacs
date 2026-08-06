@@ -25,3 +25,30 @@ To establish a defensible, regulatory-grade reference standard for clinical vali
 * **Multi-Rater Consensus:** Each validation scan is independently segmented by **three board-certified neuroradiologists** blinded to clinical diagnosis and AI output. Discrepancies are adjudicated by a senior neuroradiologist, and voxel-wise consensus masks are generated via **STAPLE** (Simultaneous Truth and Performance Level Estimation).
 * **Inter-Rater Benchmarking:** Human inter-rater Dice Similarity Coefficient (typically $0.88\text{–}0.92$ for hippocampal MRI) and Intraclass Correlation Coefficient ($\text{ICC} > 0.90$) are recorded to establish the upper clinical performance ceiling.
 * **Cohort Representativeness:** Prospective and retrospective validation cohorts will be stratified across **cognitively normal (CN)**, **MCI**, and **AD** patients aged 50–85 years, balanced by sex, ethnicity, and scanner manufacturer (Siemens, GE, Philips) at 1.5T and 3T across $\ge 5$ independent clinical centers ($N \ge 500$ studies).
+
+---
+
+## 4. Accuracy Definition & Real-World Performance Evaluation
+Algorithm performance will be evaluated across both **spatial segmentation fidelity** and **clinical volumetric accuracy**:
+
+| Metric Category | Metric | Acceptance Target | Clinical Meaning |
+| :--- | :--- | :--- | :--- |
+| **Voxel Overlap** | 3D Dice Similarity Coefficient (DSC) | Mean $\ge 0.89$ (95% CI $\ge 0.87$) | Overall spatial agreement with consensus ground truth |
+| **Voxel Overlap** | 3D Jaccard Index (IoU) | Mean $\ge 0.80$ | Strict overlap penalizing false positives/negatives |
+| **Boundary Error** | 95th-Percentile Hausdorff Distance (HD95) | $\le 2.0\text{ mm}$ | Bounds worst-case contour deviation |
+| **Error Direction** | Sensitivity & Specificity | Sens $\ge 0.88$, Spec $\ge 0.99$ | Distinguishes under-segmentation (missed atrophy) vs. over-segmentation |
+| **Volumetric Agreement** | Bland-Altman Bias & 95% LoA | Mean bias $< \pm 100\text{ mm}^3$ ($\le 3\%$) | Ensures volume error is smaller than annual AD atrophy ($\sim 3\text{–}5\%/\text{yr}$) |
+| **Reliability** | ICC (two-way mixed, absolute) | $\text{ICC} \ge 0.92$ | Consistency with expert manual volumetry |
+| **Longitudinal** | Scan-Rescan Repeatability (COV) | $\text{COV} \le 2.5\%$ | Sensitivity to true longitudinal hippocampal atrophy |
+
+**Population Normative Calibration:** Measured volumes will be compared against age-, sex-, and head-size-corrected normative percentiles derived from the **UK Biobank ($N > 19,700$, Nobis et al., 2019 / HippoFit)** to verify that AI-derived volumes separate CN, MCI, and AD cohorts with an $\text{AUC} \ge 0.85$ matching manual HarP tracings.
+
+---
+
+## 5. Operating Envelope, Failure Modes & Post-Market Monitoring
+* **In-Scope Operating Envelope (Expected High Performance):** Adult brain MRI studies (T2-weighted or harmonized volumetric MRI) with isotropic/near-isotropic spacing ($\le 1.5\text{ mm}$), valid `HippoCrop` ROI extraction, minimal motion artifact, and intact medial temporal lobe anatomy.
+* **Out-of-Scope / Degraded Performance Conditions:**
+  * *Acquisition & Hardware:* Non-MRI modalities (e.g., CT), T1-weighted vs. T2-weighted contrast shifts without domain adaptation, thick-slice 2D acquisitions ($> 3\text{ mm}$), or severe susceptibility/metal artifacts (e.g., dental hardware, aneurysm clips).
+  * *Pathology & Anatomy:* Prior temporal lobectomy/resection, hippocampal sclerosis with severe architectural distortion, adjacent temporal lobe tumors, or mass effect/hydrocephalus displacing the medial temporal lobe.
+  * *Pipeline & DICOM Routing:* Free-text `SeriesDescription == "HippoCrop"` filtering is brittle in multi-vendor PACS; production deployment should enforce multi-tag DICOM validation (`Modality == "MR"`, `ImageType`, spatial resolution/matrix dimensions, and `SeriesDescription`) with automated rejection/quarantine alerts for non-conformant series.
+* **Post-Market Surveillance:** Log per-study volume distributions, `HippoCrop` bounding-box failures, and radiologist override rates quarterly to detect scanner-upgrade drift or population shift.
