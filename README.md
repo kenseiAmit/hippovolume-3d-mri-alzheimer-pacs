@@ -23,3 +23,18 @@ Automated **3D Brain MRI Hippocampal Volumetry & PACS/OHIF Clinical Integration*
 ---
 
 ## 1. Held-Out 3D Volumetric Benchmark (`N = 26` Studies)
+
+| Metric | Mean ± Std | Median | Best Study |
+| :--- | :---: | :---: | :---: |
+| **3D Dice Similarity Coefficient (Total)** | **`0.9067 ± 0.0319`** | `0.9138` | `0.9446` |
+| **3D Jaccard Index (IoU)** | **`0.8307 ± 0.0515`** | `0.8413` | `0.8950` |
+| **Anterior Subfield Dice** | `0.8913 ± 0.0378` | `0.9096` | `0.9356` |
+| **Posterior Subfield Dice** | `0.8667 ± 0.0384` | `0.8756` | `0.9156` |
+| **Voxel Sensitivity / Specificity** | `0.8927` / **`0.9982`** | `0.8978` / `0.9985` | `0.9573` / `0.9995` |
+
+---
+
+## 2. Volumetric Study Distribution, TensorBoard & OHIF PACS Viewer
+
+![26-Study 3D Dice Distribution](docs/images/volumetric_dice_and_jaccard.png)
+
