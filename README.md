@@ -38,3 +38,12 @@ Automated **3D Brain MRI Hippocampal Volumetry & PACS/OHIF Clinical Integration*
 
 ![26-Study 3D Dice Distribution](docs/images/volumetric_dice_and_jaccard.png)
 
+| TensorBoard Loss Convergence | Segmentation Mask Overlays |
+| :---: | :---: |
+| ![TensorBoard Loss](docs/images/tensorboard_scalars_loss.png) | ![Predictions](docs/images/tensorboard_images_predictions.png) |
+| **OHIF Viewer DICOM Secondary Capture** | **Generated Clinical Report** |
+| ![OHIF Viewer](docs/images/ohif_report_viewer.png) | ![Report](docs/images/secondary_capture_report.png) |
+
+---
+
+## 3. Quickstart & Offline Verification
