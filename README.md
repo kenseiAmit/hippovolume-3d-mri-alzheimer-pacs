@@ -47,3 +47,7 @@ Automated **3D Brain MRI Hippocampal Volumetry & PACS/OHIF Clinical Integration*
 ---
 
 ## 3. Quickstart & Offline Verification
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.1.0,<2.16.0"
