@@ -54,3 +54,10 @@ pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.1.0,<2.16
 pip install -e ".[dev]"
 pytest -v
 ```
+
+
+### Additional Empirical Telemetry
+
+![Per-Subject Anterior vs. Posterior Hippocampal Dice & Sensitivity Distribution](docs/images/anterior_posterior_subfield_dice.png)
+
+![3D Slicer Sagittal/Coronal/Axial Hippocampal Mask Overlay](docs/images/slicer_3d_overlay.png)
